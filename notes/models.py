@@ -9,6 +9,11 @@ class Note(models.Model):
     title = models.CharField(max_length=255)
     content = models.TextField()
 
+    class Meta:
+        """Show the newest notes first."""
+
+        ordering = ["-id"]
+
     def __str__(self):
         """Show the note's title (e.g. in the admin)."""
         return self.title
